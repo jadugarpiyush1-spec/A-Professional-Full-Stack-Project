@@ -1,0 +1,16 @@
+{
+  "name": "professionalbackendproject",
+  "version": "1.0.0",
+  "description": "a setup for our professional backend project",
+  "keywords": [
+    "js",
+    "chai"
+  ],
+  "license": "ISC",
+  "author": "Piyush Dambhare",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
