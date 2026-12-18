@@ -36,3 +36,20 @@ since we know after certain changes into the backend project we sae before
 
  // after installing nodemon change the scripts in package.json 
  // to run the nodemon for index.js inside src
+
+ // git empty folders ka track nahi rakhta hai
+
+ // Prettier package is used to maintain the code consistency in our project
+
+ // npm i -D prettier
+
+// since it is a dev dependency  
+
+// after that we need to create a .prettierrc file into our src folder itself 
+
+// ths file is used to maintain same format of writing the code in all the files in our project
+// there is another filer called 
+.prettierignore keep   track of mtlb kon konsi files mai isko implement nahi karna hai 
+
+
+
