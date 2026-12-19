@@ -111,6 +111,15 @@ since we are executing only index.js file via nodemon only
 // wrap the code inside 
 // try catch block
 
+// after connecting database 
+
+// we head upto the 
+custom api responses and error handling 
+
+// install cookie-parser and cors packages 
+
+// we use app.use jab bhi middleware ko use karte hai tab 
+
 
 
 
