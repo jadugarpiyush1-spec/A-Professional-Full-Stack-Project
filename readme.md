@@ -51,5 +51,71 @@ since we know after certain changes into the backend project we sae before
 // there is another filer called 
 .prettierignore keep   track of mtlb kon konsi files mai isko implement nahi karna hai 
 
+// now its time to 
+// connect the database for our project basically 
+
+// connection of database using mongodb
+
+// steps
+
+// creates a new project
+// data base acess username and password
+// network acess 0.0.0.0/0 allows acess for all ips 
+
+
+
+// configure .env file with port and mongodb url 
+
+// database connection can be done two ways 
+
+since we are executing only index.js file via nodemon only 
+
+// sara ka sara ka code hi hum index.js mai rakh denge 
+// aur jaise hi vo load ho jo function mai 
+// maine database connection ka code likha hai 
+// vo turant hi execute karalu 
+// usi index file mai
+
+// dusra tareeka ye hai ki
+
+// kisi dusre db folder mai hum data bse conenction 
+// ka code likhenge 
+// aur usko index.js mai import karayenge 
+
+// at end index.js hi execute hone wali hai 
+// but second approach thodi modular approach hai 
+
+// we will use the second approach 
+
+// app hogi express ki through
+// data base ka connection hoga mongoose ke thorugh
+
+// hume teen package to lagenge hi lagenge 
+// dotenv kruki sara port or mongodb url ko .env se hi to lana hai nna
+
+// mongoose for data base connection 
+// express for communication betweeen computer and server
+
+
+// after installing mongoose mongodb dotenv 
+// import mongoose in index.js 
+// kyuki mongoose hi hai jo data base se connect karta hai 
+
+// database dusre continent mai rahta hai
+
+// jab bhi data base se baat karni hoti hai
+// time lagta hai bilkul 
+// use async await to resolve it 
+
+// to handle the errors 
+// wrap the code inside 
+// try catch block
+
+
+
+
+
+
+
 
 
