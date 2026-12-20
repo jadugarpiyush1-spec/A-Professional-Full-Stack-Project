@@ -121,6 +121,23 @@ custom api responses and error handling
 // we use app.use jab bhi middleware ko use karte hai tab 
 
 
+users and videos model using hooks and jwt
+
+// next topic is user and video data modelling using mongoose 
+
+// this is we have to do now 
+
+// after basic data modelling of user.model.js and video.model.js 
+
+install npm package of mongoose aggregate v2 
+then install bcrypt
+
+also jsonwebtoken
+
+npm i bcrypt jsonwebtoken 
+
+
+
 
 
 
