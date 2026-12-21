@@ -136,6 +136,33 @@ also jsonwebtoken
 
 npm i bcrypt jsonwebtoken 
 
+// after that next video 
+// how to upload  file in backend 
+
+
+// open cloudinary website firstly
+
+// install cloudinary 
+// install multer npm package
+
+npm i cloudinary
+
+npm i multer
+
+multer ke through hi file upload hoti hai
+
+hum us file ko lenge user se aur apne local server pe temperory us file ko rakh denge 
+
+uske baad cloudinary ka use karte huye vo local server se file lege aur cloudinary pe dal denge 
+
+// cloudinary.js mai aate vakt vo file local server pe already aa chuki hai 
+
+// by usingg we can only save the file onto the local server temperorily
+
+
+
+
+
 
 
 
