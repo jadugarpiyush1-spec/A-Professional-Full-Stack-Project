@@ -160,6 +160,20 @@ uske baad cloudinary ka use karte huye vo local server se file lege aur cloudina
 // by usingg we can only save the file onto the local server temperorily
 
 
+// now onwards , we are focusing upon writing  controllers itself 
+// for writing controllers we all need is loic building 
+// sollving smaller problems in order to solve a major problem 
+
+// to pehle hum app mai route ko import karene via express
+// to pehle hum 
+// ye karte the ki
+// .get ke through udhar hi controller likhte the 
+// aur jab vo url hit hoga tab is ko execute karenge hum log 
+
+// hum .use karenge kyuki we have written controllers in other folder called controller 
+// aur usko hume middle ware ke through execute karana hai isiliye .use
+
+
 
 
 
