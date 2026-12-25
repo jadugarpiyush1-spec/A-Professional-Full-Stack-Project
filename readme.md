@@ -173,6 +173,25 @@ uske baad cloudinary ka use karte huye vo local server se file lege aur cloudina
 // hum .use karenge kyuki we have written controllers in other folder called controller 
 // aur usko hume middle ware ke through execute karana hai isiliye .use
 
+// access token aur refresh token ka kaam bas itna hota 
+// hai ki user ko baar baar apna username aur password na dalna pade
+
+// acess token short lived hota hai
+//  aur refresh token long lived hota hai
+
+// access token ki lifetime khhtm hone ke baad 
+usko refresh karna jaruri hai 
+
+// lekin we have a refresh token saved in our database 
+// if at any time its lifetime is over , 
+// we will get 401 error 
+
+// to hum log ek endpoint ko hit karenge 
+// jisse ye hoga ki
+hum ek request jisme hum humare refresh token ko pass krenge 
+// uske baad vo backend db se match hoga 
+// if it is matched then we will refresh our expired acess token 
+
 
 
 
