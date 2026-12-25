@@ -3,7 +3,12 @@ import {
     loginUser,
     logoutUser,
     registerUser,
-    refreshAccessToken
+    refreshAccessToken,
+     changeCurrentPassword,
+    getCurrentUser,
+    updateAccountDetails,
+    updateUserAvatar,
+    updateUserCoverImage
 } from "../controllers/user.controller.js"
 import { upload } from "../middlewares/multer.middleware.js";
 import { verifyJWT } from "../middlewares/auth.middleware.js";
@@ -35,6 +40,38 @@ router.route("/logout").post(verifyJWT, logoutUser);
 
 // secured routes
 
-router.route("/refresh-token").post(refreshAccessToken)
+router.route("/refresh-token").post(refreshAccessToken);
+
+
+
+
+
+// Change password
+router.route("/change-password")
+    .post(verifyJWT, changeCurrentPassword);
+
+// Get current user
+router.route("/current-user")
+    .get(verifyJWT, getCurrentUser);
+
+// Update account details
+router.route("/update-account")
+    .patch(verifyJWT, updateAccountDetails);
+
+// Update avatar
+router.route("/avatar")
+    .patch(
+        verifyJWT,
+        upload.single("avatar"),
+        updateUserAvatar
+    );
+
+// Update cover image
+router.route("/cover-image")
+    .patch(
+        verifyJWT,
+        upload.single("coverImage"),
+        updateUserCoverImage
+    );
 
 export default router;

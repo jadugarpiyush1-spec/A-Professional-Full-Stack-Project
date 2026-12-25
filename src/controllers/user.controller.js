@@ -52,16 +52,17 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
             secure: true
         }
 
-        const { accessToken, newRefreshToken } = await generateAccessAndRefereshTokens(user._id)
+        const { accessToken, refreshToken } =
+            await generateAccessAndRefereshTokens(user._id)
 
         return res
             .status(200)
             .cookie("accessToken", accessToken, options)
-            .cookie("refreshToken", newRefreshToken, options)
+            .cookie("refreshToken", refreshToken, options)
             .json(
                 new ApiResponse(
                     200,
-                    { accessToken, refreshToken: newRefreshToken },
+                    { accessToken, refreshToken },
                     "Access token refreshed"
                 )
             )
@@ -92,7 +93,7 @@ const registerUser = asyncHandler(async (req, res) => {
         );
     }
 
-    const avatarLocalPath = req.files?.avatar[0]?.path;
+    const avatarLocalPath = req.files?.avatar?.[0]?.path;
     let coverImageLocalPath;
     if (
         req.files &&
@@ -219,9 +220,201 @@ const logoutUser = asyncHandler(async (req, res) => {
         .json(new ApiResponse(200, {}, "User logged Out"));
 });
 
+const changeCurrentPassword = asyncHandler(async (req, res) => {
+
+    // Get old and new password from frontend
+    const { oldPassword, newPassword } = req.body;
+
+    // Find the currently logged-in user
+    const user = await User.findById(req.user?._id);
+
+    if (!user) {
+        throw new ApiError(404, "User not found");
+    }
+
+    // Check whether old password is correct
+    const isPasswordCorrect =
+        await user.isPasswordCorrect(oldPassword);
+
+    if (!isPasswordCorrect) {
+        throw new ApiError(400, "Invalid old password");
+    }
+
+    // Update password
+    user.password = newPassword;
+
+    // Save updated password
+    await user.save({ validateBeforeSave: false });
+
+    return res.status(200).json(
+        new ApiResponse(
+            200,
+            {},
+            "Password changed successfully"
+        )
+    );
+});
+const getCurrentUser = asyncHandler(async (req, res) => {
+
+    return res.status(200).json(
+        new ApiResponse(
+            200,
+            req.user,
+            "User fetched successfully"
+        )
+    );
+
+});
+const updateAccountDetails = asyncHandler(async (req, res) => {
+
+    const { fullName, email } = req.body;
+
+    // Validate fields
+    if (!fullName || !email) {
+        throw new ApiError(400, "All fields are required");
+    }
+
+    // Find user and update details
+    const user = await User.findByIdAndUpdate(
+        req.user?._id,
+
+        {
+            $set: {
+                fullName: fullName,
+                email: email
+            }
+        },
+
+        {
+            new: true
+        }
+
+    ).select("-password -refreshToken");
+
+    if (!user) {
+        throw new ApiError(404, "User not found");
+    }
+
+    return res.status(200).json(
+        new ApiResponse(
+            200,
+            user,
+            "Account details updated successfully"
+        )
+    );
+
+});
+const updateUserAvatar = asyncHandler(async (req, res) => {
+
+    // Get uploaded image's local path
+    const avatarLocalPath = req.file?.path;
+
+    if (!avatarLocalPath) {
+        throw new ApiError(400, "Avatar file is missing");
+    }
+
+    // Upload image to Cloudinary
+    const avatar = await uploadOnCloudinary(avatarLocalPath);
+
+    if (!avatar?.url) {
+        throw new ApiError(
+            400,
+            "Error while uploading avatar"
+        );
+    }
+
+    // Update avatar URL in MongoDB
+    const user = await User.findByIdAndUpdate(
+        req.user?._id,
+
+        {
+            $set: {
+                avatar: avatar.url
+            }
+        },
+
+        {
+            new: true
+        }
+
+    ).select("-password -refreshToken");
+
+    if (!user) {
+        throw new ApiError(404, "User not found");
+    }
+
+    return res.status(200).json(
+        new ApiResponse(
+            200,
+            user,
+            "Avatar image updated successfully"
+        )
+    );
+
+});
+const updateUserCoverImage = asyncHandler(async (req, res) => {
+
+    // Get cover image's local path
+    const coverImageLocalPath = req.file?.path;
+
+    if (!coverImageLocalPath) {
+        throw new ApiError(
+            400,
+            "Cover image file is missing"
+        );
+    }
+
+    // Upload cover image to Cloudinary
+    const coverImage = await uploadOnCloudinary(
+        coverImageLocalPath
+    );
+
+    if (!coverImage?.url) {
+        throw new ApiError(
+            400,
+            "Error while uploading cover image"
+        );
+    }
+
+    // Update cover image URL in database
+    const user = await User.findByIdAndUpdate(
+        req.user?._id,
+
+        {
+            $set: {
+                coverImage: coverImage.url
+            }
+        },
+
+        {
+            new: true
+        }
+
+    ).select("-password -refreshToken");
+
+    if (!user) {
+        throw new ApiError(404, "User not found");
+    }
+
+    return res.status(200).json(
+        new ApiResponse(
+            200,
+            user,
+            "Cover image updated successfully"
+        )
+    );
+
+});
+
+
 export {
     registerUser,
     loginUser,
     logoutUser,
-    refreshAccessToken
-}
+    refreshAccessToken,
+    changeCurrentPassword,
+    getCurrentUser,
+    updateAccountDetails,
+    updateUserAvatar,
+    updateUserCoverImage
+};
